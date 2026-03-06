@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\MyModels\Pages;
 
 use App\Filament\Resources\MyModels\MyModelResource;
+use App\Models\MyModel;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -24,10 +25,11 @@ class ListMyModels extends ListRecords
         return [
             'test' => Tab::make('test')
                 ->modifyQueryUsing(function (Builder $query) {
-                    return $query->where('name', 'like', '%test%');
+                    /** @var Builder<MyModel> $query */
+                    return $query->test();
                 }),
-            'not_test' => Tab::make('Not test')
-                ->modifyQueryUsing(fn(Builder $query) => $query->where('name', 'not like', '%test%')),
+            'test_2' => Tab::make('test 2')
+                ->modifyQueryUsing(fn(Builder $query) => $query->test()),
         ];
     }
 }

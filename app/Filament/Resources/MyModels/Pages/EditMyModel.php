@@ -6,10 +6,9 @@ use App\Filament\Resources\MyModels\MyModelResource;
 use App\Models\MyModel;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
-use Filament\Resources\Pages\ListRecords;
 
 /**
- * @extends ListRecords<MyModel>
+ * @extends EditRecord<MyModel>
  */
 class EditMyModel extends EditRecord
 {
